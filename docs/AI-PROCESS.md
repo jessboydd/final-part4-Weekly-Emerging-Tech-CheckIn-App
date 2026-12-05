@@ -7,6 +7,7 @@
 | Tool | What it was used for |
 |---|---|
 | **Claude Code** (Anthropic), in a cloud session | Asked clarifying questions, planned the build, wrote all code, created design previews, set up the GitHub repository workflow, tested the app and fixed bugs |
+| **ChatGPT** (OpenAI) | Used by Jess as a second AI tool; it recommended documenting a future consideration about employee authentication and access levels, which Jess added to the README |
 | **Playwright** (browser automation, run by Claude Code) | Automated tests of the form, dashboard, week filter and exports on desktop and phone sizes, plus screenshots |
 | **Supabase** | Hosted database that stores check-ins so they persist and are shared across users (not an AI tool) |
 | **GitHub / GitHub Pages** | Version history and free hosting of the live app (not AI tools) |
@@ -28,12 +29,14 @@ These are Jess's prompts to Claude Code, condensed. Image attachments are noted.
 11. *"Should we have a calendar for organizing weekly summaries…? maybe the white spot on the calendar could be purple to show that someone logged that week?"* Chose weeks that run Monday–Sunday and count each check-in toward the week it was submitted, and asked Claude which option follows the assignment best.
 12. *"Yes make it live, is it interactive?"*
 13. *"Yes start on [the tutorial, AI-process section and ZIP], add sample data clearly marked."*
+14. Asked Claude Code to add a *Future Considerations* section to the README (public prototype now; employee authentication and access levels for employees and leadership later, using Supabase). **This recommendation came from ChatGPT.**
 
 ## How AI improved the design, code and debugging
 
 ### Design
 - **Questions before code.** Claude asked about storage, rating style, export format, login and visual style before building, so the requirements were settled early.
 - **Fast visual comparisons.** Claude produced previews instead of describing options in words: a palette and font tile, a side-by-side of two background options, the Odd Shift-style redesign, a side-by-side of the kitchen and vintage-newspaper concepts, and the final modern design on desktop and phone. This made it possible to try four design directions in one session and choose with evidence.
+- **A second AI's perspective.** ChatGPT recommended documenting the decision to keep the prototype public, and a future path to employee authentication and access levels. That made a deliberate trade-off visible instead of looking like an oversight.
 - **Honest trade-offs.** When asked whether the kitchen theme was too much, or which option best followed the assignment, Claude gave a recommendation with its reasons. For example, it recommended skipping a team filter that the assignment doesn't ask for, and keeping the "Team or Department" field as free text rather than inventing a list of team names.
 
 ### Code
