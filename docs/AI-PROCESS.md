@@ -57,6 +57,7 @@ Claude tested in a real browser after each change and caught these problems:
 | On phones, the bottom navigation bar appeared at the top | A blur effect on the header (`backdrop-filter`) changes how fixed-position elements are placed | Turned the effect off on phones |
 | Rating colors didn't show on the dashboard | A later CSS rule overrode the color rule | Moved the rating colors after it and made them more specific |
 | On desktop, the selected week scrolled out of view | The week strip was too wide and reset its scroll position | Made the week pills more compact and kept the selected week in view |
+| **Found by Jess during her own testing:** a thick black line appeared under a dashboard entry after clicking Details | The row's focus outline was partly hidden by the rounded card, so only its bottom edge showed | Drew the focus ring inside the row, so keyboard users get a full rounded ring and mouse clicks show no stray line |
 
 The test scripts checked:
 - that required fields are enforced;
