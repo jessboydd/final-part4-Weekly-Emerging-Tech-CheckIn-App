@@ -1,0 +1,105 @@
+[
+  {
+    "id": 5,
+    "created_at": "2026-12-03T22:20:00+00:00",
+    "name": "Sample User 4",
+    "team": "Sample – Engineering",
+    "accomplishments": "SAMPLE DATA. Automated browser tests for the check-in app.",
+    "goals": "SAMPLE DATA. Expand tests to cover the dashboard filters.",
+    "blockers": "SAMPLE DATA. Test environment access was slow to set up.",
+    "no_new_tools": false,
+    "tools": [
+      {
+        "link": "https://claude.com/claude-code",
+        "name": "Claude Code",
+        "notes": "Sample note: sped up building and debugging.",
+        "rating": 5,
+        "description": "Anthropic's AI coding assistant that reads, edits and runs code in a project.",
+        "rating_label": "Must adopt"
+      },
+      {
+        "link": "https://playwright.dev",
+        "name": "Playwright",
+        "notes": "Sample note: reliable; takes some setup.",
+        "rating": 4,
+        "description": "Open-source browser automation library for end-to-end testing.",
+        "rating_label": "Worth exploring"
+      },
+      {
+        "link": "",
+        "name": "Example Low-Code Builder",
+        "notes": "Sample note: placeholder only.",
+        "rating": 2,
+        "description": "Placeholder entry to show a lower rating in the sample data.",
+        "rating_label": "Limited value"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "created_at": "2026-12-01T15:05:00+00:00",
+    "name": "Sample User 3",
+    "team": "Sample – Operations",
+    "accomplishments": "SAMPLE DATA. Updated the team's process documentation.",
+    "goals": "SAMPLE DATA. Review vendor contracts due next month.",
+    "blockers": "SAMPLE DATA. None.",
+    "no_new_tools": true,
+    "tools": []
+  },
+  {
+    "id": 3,
+    "created_at": "2026-11-25T20:40:00+00:00",
+    "name": "Sample User 2",
+    "team": "Sample – Marketing",
+    "accomplishments": "SAMPLE DATA. Drafted campaign research summaries for the quarterly plan.",
+    "goals": "SAMPLE DATA. Share findings with the team and pick one tool to pilot.",
+    "blockers": "SAMPLE DATA. Waiting on approval to use new software.",
+    "no_new_tools": false,
+    "tools": [
+      {
+        "link": "https://notebooklm.google.com",
+        "name": "NotebookLM",
+        "notes": "Sample note: useful for summarizing long documents.",
+        "rating": 4,
+        "description": "Google's AI research notebook that answers questions using sources you upload.",
+        "rating_label": "Worth exploring"
+      },
+      {
+        "link": "https://www.canva.com",
+        "name": "Canva Magic Design",
+        "notes": "Sample note: good starting point; designs needed editing.",
+        "rating": 3,
+        "description": "Canva's AI feature that suggests design layouts from a prompt or image.",
+        "rating_label": "Has potential"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "created_at": "2026-11-17T16:15:00+00:00",
+    "name": "Sample User 1",
+    "team": "Sample – Innovation Lab",
+    "accomplishments": "SAMPLE DATA. Built a prototype weekly check-in form and connected it to a hosted database.",
+    "goals": "SAMPLE DATA. Add a dashboard view and export options.",
+    "blockers": "SAMPLE DATA. None.",
+    "no_new_tools": false,
+    "tools": [
+      {
+        "link": "https://supabase.com",
+        "name": "Supabase",
+        "notes": "Sample note: free tier was enough for a prototype.",
+        "rating": 5,
+        "description": "Hosted Postgres database with an auto-generated REST API.",
+        "rating_label": "Must adopt"
+      },
+      {
+        "link": "https://pages.github.com",
+        "name": "GitHub Pages",
+        "notes": "Sample note: simple to publish; static sites only.",
+        "rating": 4,
+        "description": "Free static website hosting straight from a GitHub repository.",
+        "rating_label": "Worth exploring"
+      }
+    ]
+  }
+]

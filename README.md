@@ -28,7 +28,8 @@ To review submissions, open the **Dashboard** tab (on phones, use the navigation
 - `js/config.js`: Supabase project URL and publishable key (designed to be public; protected by the access rules)
 - `supabase/schema.sql`: database table and access rules (paste into the Supabase SQL Editor)
 - `design/`: earlier design explorations (palette, font pairings, side-by-side comparisons)
-- `docs/screenshots/`: screenshots for the submission
+- `docs/screenshots/`: screenshots for the submission (form and dashboard, desktop and phone)
+- `docs/exports/`: example CSV and JSON files exported from the live dashboard
 - `docs/AI-PROCESS.md`: AI prompts, tools used and how AI helped
 
 ### Run it locally
