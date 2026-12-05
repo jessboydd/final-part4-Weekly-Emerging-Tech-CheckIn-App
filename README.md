@@ -50,5 +50,8 @@ Then open http://localhost:8000. It uses the same online database as the live ap
 ### Sample data
 The database contains four check-ins marked as sample data (names "Sample User 1–4", teams starting with "Sample –", text starting with "SAMPLE DATA"). They were added to demonstrate the dashboard and are not real employee submissions. Some sample check-ins were given earlier submission dates so that the week filter has more than one week to show.
 
+## Future Considerations
+While Byte Curious is designed to be an internal-facing tool, I chose to keep the prototype publicly accessible for testing and demonstration purposes. If the app were implemented within an organization, I would want to explore adding employee authentication and different levels of access for employees and leadership. Since the app already uses Supabase for data storage, this could be incorporated into a future iteration.
+
 ## Roles
 Jess sets the direction and creative direction. Claude (Claude Code) builds what Jess directs.
