@@ -229,6 +229,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); box-shado
   padding: 20px 24px;
 }
 .entry-summary::-webkit-details-marker { display: none; }
+/* Focus ring drawn inside the row (the card clips anything outside it) */
+.entry-summary:focus { outline: none; }
+.entry-summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; border-radius: var(--radius-lg); }
 .entry-who { display: flex; flex-direction: column; }
 .entry-name { font: 800 22px/1.2 var(--font); letter-spacing: -.02em; }
 .entry-team { font-weight: 600; color: var(--muted); }
