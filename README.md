@@ -6,6 +6,8 @@ A lightweight internal web app for the innovation team. Employees submit a **wee
 
 **Live app:** https://jessboydd.github.io/final-part4-Weekly-Emerging-Tech-CheckIn-App/
 
+**Data storage:** Data is stored in a Supabase database (the database option); CSV and JSON files are available as exports.
+
 ## Tutorial
 
 To submit a check-in, open the live app and stay on the **Check-In** tab. Under *About you*, enter your name and your team or department. Under *Weekly status*, fill in your weekly accomplishments, your goals for the upcoming week, and any major challenges or blockers. Under *New Tools or Technologies Evaluated*, enter each tool's name, a short description, an optional link and a 1–5 star rating (5 = Must adopt, 4 = Worth exploring, 3 = Has potential, 2 = Limited value, 1 = Not worth pursuing), plus optional notes. The card changes color to match the rating. Use **+ Add a tool** to add more tools, or tick *I didn't evaluate any new tools this week*. Click **Submit check-in**. If a required field is missing, the form lists what still needs to be completed; otherwise a confirmation appears and the submission time is recorded automatically.
