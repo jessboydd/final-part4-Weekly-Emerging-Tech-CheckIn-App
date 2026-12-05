@@ -7,14 +7,14 @@
   <meta name="description" content="Byte Curious: your weekly serving of emerging technology. Submit weekly check-ins and rate the tools you evaluated.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Yellowtail&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+ <div class="frame">
   <header class="site-header">
     <a class="logo" href="#checkin" aria-label="Byte Curious home">
-      <span class="logo-script">byte</span>
-      <span class="logo-display">CURIOUS</span>
+      <span class="logo-a">BYTE</span> <span class="logo-b">CURIOUS</span>
     </a>
     <nav class="tabs" aria-label="Main">
       <a class="tab" href="#checkin" data-view="checkin">This Week's Special</a>
@@ -27,9 +27,12 @@
     <section id="view-checkin" class="view" aria-labelledby="checkin-title">
       <div class="hero">
         <p class="slogan">Stay curious. Stay current.</p>
-        <h1 class="hero-title">What's cooking this week?</h1>
+        <h1 class="hero-title"><span class="hero-l1">What's cooking</span> <span class="hero-l2">this week?</span></h1>
         <p class="hero-sub">A little taste of what's next. Your weekly serving of emerging technology.</p>
-        <a class="btn btn-primary" href="#checkin-form" id="start-btn">Let's Get Cooking</a>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#checkin-form" id="start-btn">Let's Get Cooking</a>
+          <a class="btn btn-white" href="#board">See The Kitchen Board</a>
+        </div>
       </div>
 
       <form id="checkin-form" class="card form" novalidate>
@@ -98,9 +101,9 @@
           <p class="form-note" id="board-count"></p>
         </div>
         <div class="board-actions">
-          <button type="button" class="btn btn-secondary" id="refresh">Refresh</button>
-          <button type="button" class="btn btn-primary" id="export-csv">Export CSV</button>
-          <button type="button" class="btn btn-primary" id="export-json">Export JSON</button>
+          <button type="button" class="btn btn-white" id="refresh">Refresh</button>
+          <button type="button" class="btn btn-yellow" id="export-csv">Export CSV</button>
+          <button type="button" class="btn btn-yellow" id="export-json">Export JSON</button>
         </div>
       </div>
 
@@ -110,10 +113,11 @@
   </main>
 
   <footer class="site-footer">Byte Curious · Stay curious. Stay current.</footer>
+ </div>
 
   <!-- One "Fresh Bites" tool entry -->
   <template id="tool-template">
-    <div class="tool card-inner">
+    <div class="tool">
       <div class="tool-head">
         <h3 class="tool-num">Ingredient</h3>
         <button type="button" class="link-btn remove-tool">Remove</button>

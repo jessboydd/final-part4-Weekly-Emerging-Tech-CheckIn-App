@@ -79,13 +79,15 @@
       lab.htmlFor = id;
       lab.className = "star";
       lab.title = `${i} star${i > 1 ? "s" : ""}: ${RATINGS[i]}`;
-      lab.innerHTML = '<span aria-hidden="true">★</span>';
+      lab.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 24 24" width="40" height="40"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor" stroke="#3A1410" stroke-width="1.6" stroke-linejoin="round"/></svg>';
       const sr = document.createElement("span");
       sr.className = "sr-only";
       sr.textContent = `${i} star${i > 1 ? "s" : ""}, ${RATINGS[i]}`;
       lab.appendChild(sr);
       radio.addEventListener("change", () => {
         stars.dataset.value = String(i);
+        node.dataset.rating = String(i); // card color follows the rating
         label.innerHTML = "";
         const strong = document.createElement("strong");
         strong.textContent = RATINGS[i];
@@ -342,7 +344,7 @@
       chips.append(el("span", "chip chip-muted", "Nothing new on the menu"));
     } else {
       entry.tools.forEach((t) => {
-        const chip = el("span", `chip chip-r${normRating(t.rating)}`);
+        const chip = el("span", `chip rate-${normRating(t.rating)}`);
         chip.append(el("span", "chip-name", t.name), el("span", "chip-stars", " " + starText(t.rating)));
         chip.title = RATINGS[normRating(t.rating)] || "Not rated";
         chips.append(chip);
@@ -371,7 +373,7 @@
     } else {
       const grid = el("div", "bite-grid");
       entry.tools.forEach((t) => {
-        const b = el("div", "bite");
+        const b = el("div", `bite rate-${normRating(t.rating)}`);
         const head = el("div", "bite-head");
         head.append(el("strong", "bite-name", t.name));
         head.append(el("span", "bite-stars", starText(t.rating)));
