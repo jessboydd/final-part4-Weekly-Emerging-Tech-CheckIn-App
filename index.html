@@ -2,23 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
   <title>Byte Curious · Weekly Emerging-Tech Check-In</title>
-  <meta name="description" content="Byte Curious: your weekly serving of emerging technology. Submit weekly check-ins and rate the tools you evaluated.">
+  <meta name="description" content="Byte Curious: submit your weekly check-in and rate the new tools and technologies you evaluated.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
- <div class="frame">
   <header class="site-header">
     <a class="logo" href="#checkin" aria-label="Byte Curious home">
-      <span class="logo-a">BYTE</span> <span class="logo-b">CURIOUS</span>
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>Byte Curious</span>
     </a>
     <nav class="tabs" aria-label="Main">
-      <a class="tab" href="#checkin" data-view="checkin">This Week's Special</a>
-      <a class="tab" href="#board" data-view="board">The Kitchen Board</a>
+      <a class="tab" href="#checkin" data-view="checkin">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Check-In</span>
+      </a>
+      <a class="tab" href="#board" data-view="board">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Dashboard</span>
+      </a>
     </nav>
   </header>
 
@@ -26,69 +33,91 @@
     <!-- ============ CHECK-IN FORM ============ -->
     <section id="view-checkin" class="view" aria-labelledby="checkin-title">
       <div class="hero">
-        <p class="slogan">Stay curious. Stay current.</p>
-        <h1 class="hero-title"><span class="hero-l1">What's cooking</span> <span class="hero-l2">this week?</span></h1>
-        <p class="hero-sub">A little taste of what's next. Your weekly serving of emerging technology.</p>
-        <div class="hero-actions">
-          <a class="btn btn-yellow" href="#checkin-form" id="start-btn">Let's Get Cooking</a>
-          <a class="btn btn-white" href="#board">See The Kitchen Board</a>
+        <div class="hero-text">
+          <p class="eyebrow">Stay curious. Stay current.</p>
+          <h1 id="checkin-title" class="hero-title">Weekly Check-In</h1>
+          <p class="hero-sub">Share your progress and the new tools and technologies you evaluated this week.</p>
+        </div>
+        <div class="hero-shapes" aria-hidden="true">
+          <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
         </div>
       </div>
 
-      <form id="checkin-form" class="card form" novalidate>
-        <h2 id="checkin-title" class="section-title">This Week's Special</h2>
-        <p class="form-note">Fields marked <span class="req" aria-hidden="true">*</span> are required. Your submission time is recorded automatically.</p>
+      <form id="checkin-form" class="form" novalidate>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <div>
+              <h2 class="panel-title">About you</h2>
+              <p class="panel-note">Fields marked <span class="req" aria-hidden="true">*</span> are required. Your submission time is recorded automatically.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="name">Your Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" maxlength="200" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="team">Team or Department <span class="req" aria-hidden="true">*</span></label>
+              <input id="team" name="team" type="text" maxlength="200" autocomplete="organization" required>
+            </div>
+          </div>
+        </div>
 
-        <div class="grid-2">
-          <div class="field">
-            <label for="name">Your Name <span class="req" aria-hidden="true">*</span></label>
-            <input id="name" name="name" type="text" maxlength="200" autocomplete="name" required>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step">2</span>
+            <div><h2 class="panel-title">Weekly status</h2></div>
           </div>
           <div class="field">
-            <label for="team">Team or Department <span class="req" aria-hidden="true">*</span></label>
-            <input id="team" name="team" type="text" maxlength="200" autocomplete="organization" required>
+            <label for="accomplishments">Weekly Accomplishments <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="accomplishments" name="accomplishments" rows="4" maxlength="5000" required placeholder="What did you work on and complete last week?"></textarea>
+          </div>
+          <div class="field">
+            <label for="goals">Goals for the Upcoming Week <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="goals" name="goals" rows="4" maxlength="5000" required></textarea>
+          </div>
+          <div class="field">
+            <label for="blockers">Major Challenges / Blockers <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="blockers" name="blockers" rows="3" maxlength="5000" required placeholder="Write &quot;None&quot; if nothing is blocking you."></textarea>
           </div>
         </div>
 
-        <div class="field">
-          <label for="accomplishments">Weekly Accomplishments <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="accomplishments" name="accomplishments" rows="4" maxlength="5000" required placeholder="What did you work on and finish last week?"></textarea>
-        </div>
-        <div class="field">
-          <label for="goals">Goals for the Upcoming Week <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="goals" name="goals" rows="4" maxlength="5000" required></textarea>
-        </div>
-        <div class="field">
-          <label for="blockers">Major Challenges / Blockers <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="blockers" name="blockers" rows="3" maxlength="5000" required placeholder="Write &quot;None&quot; if nothing is in your way."></textarea>
-        </div>
-
-        <fieldset class="fresh-bites">
-          <legend class="section-title">Fresh Bites</legend>
-          <p class="form-note">New tools or technologies evaluated this week. Give each one a taste-test rating.</p>
+        <fieldset class="panel tools-panel">
+          <legend class="sr-only">New Tools or Technologies Evaluated This Week</legend>
+          <div class="panel-head">
+            <span class="step">3</span>
+            <div>
+              <h2 class="panel-title" aria-hidden="true">New Tools or Technologies Evaluated</h2>
+              <p class="panel-note">Add each tool or technology you evaluated this week and give it a rating.</p>
+            </div>
+          </div>
 
           <label class="check">
             <input type="checkbox" id="no-new-tools">
-            <span>Nothing new on the menu this week.</span>
+            <span>I didn't evaluate any new tools this week.</span>
           </label>
 
-          <div id="tools-list"></div>
+          <div id="tools-list" class="tools-list"></div>
 
-          <button type="button" class="btn btn-secondary" id="add-tool">+ Add an Ingredient</button>
+          <button type="button" class="btn btn-ghost" id="add-tool">
+            <span class="plus" aria-hidden="true">+</span> Add a tool
+          </button>
         </fieldset>
 
         <div class="form-actions">
           <p id="form-error" class="form-error" role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary btn-big" id="submit-btn">Order Up!</button>
+          <button type="submit" class="btn btn-dark btn-big" id="submit-btn">Submit check-in</button>
         </div>
       </form>
 
-      <div id="success" class="card success" role="status" hidden>
-        <h2 class="section-title">Order up! Your weekly check-in is served.</h2>
-        <p>Your check-in has been saved to The Kitchen Board.</p>
+      <div id="success" class="panel success" role="status" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2 class="panel-title">Thanks! Your weekly check-in has been submitted.</h2>
+        <p>It's now visible on the team dashboard.</p>
         <div class="success-actions">
-          <a class="btn btn-primary" href="#board">See The Kitchen Board</a>
-          <button type="button" class="btn btn-secondary" id="new-checkin">Start another check-in</button>
+          <a class="btn btn-dark" href="#board">View dashboard</a>
+          <button type="button" class="btn btn-ghost" id="new-checkin">Submit another check-in</button>
         </div>
       </div>
     </section>
@@ -97,29 +126,29 @@
     <section id="view-board" class="view" aria-labelledby="board-title" hidden>
       <div class="board-head">
         <div>
-          <h1 id="board-title" class="section-title big">The Kitchen Board</h1>
-          <p class="form-note" id="board-count"></p>
+          <p class="eyebrow">All weekly submissions</p>
+          <h1 id="board-title" class="hero-title">Dashboard</h1>
         </div>
         <div class="board-actions">
-          <button type="button" class="btn btn-white" id="refresh">Refresh</button>
-          <button type="button" class="btn btn-yellow" id="export-csv">Export CSV</button>
-          <button type="button" class="btn btn-yellow" id="export-json">Export JSON</button>
+          <button type="button" class="btn btn-ghost" id="refresh">Refresh</button>
+          <button type="button" class="btn btn-dark" id="export-csv">Export CSV</button>
+          <button type="button" class="btn btn-dark" id="export-json">Export JSON</button>
         </div>
       </div>
 
+      <div class="stats" id="board-count" aria-live="polite"></div>
       <p id="board-status" class="board-status" role="status"></p>
       <div id="board-list" class="board-list"></div>
     </section>
   </main>
 
   <footer class="site-footer">Byte Curious · Stay curious. Stay current.</footer>
- </div>
 
-  <!-- One "Fresh Bites" tool entry -->
+  <!-- One tool entry -->
   <template id="tool-template">
     <div class="tool">
       <div class="tool-head">
-        <h3 class="tool-num">Ingredient</h3>
+        <h3 class="tool-num">Tool</h3>
         <button type="button" class="link-btn remove-tool">Remove</button>
       </div>
       <div class="grid-2">
@@ -139,7 +168,7 @@
       <fieldset class="field rating">
         <legend>Your rating <span class="req" aria-hidden="true">*</span></legend>
         <div class="stars"></div>
-        <p class="rating-label" aria-live="polite">Pick 1–5 stars</p>
+        <p class="rating-label" aria-live="polite">Select 1–5 stars</p>
       </fieldset>
       <div class="field">
         <label data-for="tool-notes">Notes (optional)</label>

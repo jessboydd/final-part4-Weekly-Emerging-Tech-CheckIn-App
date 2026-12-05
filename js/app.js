@@ -14,15 +14,15 @@
 
   // Taste-test rating scale (stars -> label)
   const RATINGS = {
-    5: "Chef's Kiss",
-    4: "Seconds, Please!",
-    3: "Needs a Little Seasoning",
-    2: "Not My Cup of Tea",
-    1: "Back to the Pantry",
+    5: "Must adopt",
+    4: "Worth exploring",
+    3: "Has potential",
+    2: "Limited value",
+    1: "Not worth pursuing",
   };
   const RATING_HELP = {
-    5: "Definitely worth adopting.",
-    4: "Promising and worth exploring further.",
+    5: "Recommend adopting it.",
+    4: "Promising; worth exploring further.",
     3: "Has potential, but needs improvement.",
     2: "Limited usefulness for our needs.",
     1: "Not worth pursuing right now.",
@@ -44,11 +44,6 @@
   }
   window.addEventListener("hashchange", showView);
 
-  $("#start-btn").addEventListener("click", (e) => {
-    e.preventDefault();
-    $("#checkin-form").scrollIntoView({ behavior: "smooth" });
-    $("#name").focus({ preventScroll: true });
-  });
 
   /* ---------------- Fresh Bites (tools) ---------------- */
   function addTool() {
@@ -109,7 +104,7 @@
   function renumberTools() {
     const tools = $$("#tools-list .tool");
     tools.forEach((t, i) => {
-      $(".tool-num", t).textContent = `Ingredient ${i + 1}`;
+      $(".tool-num", t).textContent = `Tool ${i + 1}`;
       $(".remove-tool", t).hidden = tools.length === 1;
     });
   }
@@ -175,7 +170,7 @@
         const linkEl = $('[data-id="tool-link"]', t);
         const notesEl = $('[data-id="tool-notes"]', t);
         const checked = $(".star-input:checked", t);
-        const label = `Ingredient ${i + 1}`;
+        const label = `Tool ${i + 1}`;
 
         const name = nameEl.value.trim();
         const description = descEl.value.trim();
@@ -201,7 +196,7 @@
         });
       });
       if (tools.length === 0) {
-        errors.push('Add at least one ingredient, or tick "Nothing new on the menu this week."');
+        errors.push('Add at least one tool, or tick "I didn\'t evaluate any new tools this week."');
       }
     }
 
@@ -214,7 +209,7 @@
     const { data, errors } = collectForm();
 
     if (errors.length) {
-      errBox.textContent = "Still missing: " + errors.join("; ") + ".";
+      errBox.textContent = "Please complete: " + errors.join("; ") + ".";
       errBox.hidden = false;
       const firstBad = $(".invalid", $("#checkin-form"));
       if (firstBad) (firstBad.matches("input,textarea") ? firstBad : $("input", firstBad)).focus();
@@ -224,7 +219,7 @@
 
     const btn = $("#submit-btn");
     btn.disabled = true;
-    btn.textContent = "Whipping something up...";
+    btn.textContent = "Submitting…";
     try {
       const res = await fetch(API, {
         method: "POST",
@@ -237,11 +232,11 @@
       $("#success").scrollIntoView({ behavior: "smooth" });
     } catch (err) {
       console.error(err);
-      errBox.textContent = "Something burned. Your check-in was not saved. Please try again.";
+      errBox.textContent = "Your check-in could not be saved. Please check your connection and try again.";
       errBox.hidden = false;
     } finally {
       btn.disabled = false;
-      btn.textContent = "Order Up!";
+      btn.textContent = "Submit check-in";
     }
   });
 
@@ -290,7 +285,7 @@
   async function loadBoard() {
     const status = $("#board-status");
     const list = $("#board-list");
-    status.textContent = "Whipping something up...";
+    status.textContent = "Loading…";
     status.className = "board-status";
     list.innerHTML = "";
     $("#board-count").textContent = "";
@@ -301,7 +296,7 @@
     } catch (err) {
       console.error(err);
       entries = [];
-      status.textContent = "Couldn't reach the kitchen. Please refresh and try again.";
+      status.textContent = "Couldn't load check-ins. Please refresh and try again.";
       status.className = "board-status error";
       return;
     }
@@ -313,14 +308,23 @@
     const list = $("#board-list");
     list.innerHTML = "";
     const toolCount = entries.reduce((sum, e) => sum + (e.tools ? e.tools.length : 0), 0);
-    $("#board-count").textContent = entries.length
-      ? `${entries.length} check-in${entries.length === 1 ? "" : "s"} · ${toolCount} tool${toolCount === 1 ? "" : "s"} tasted`
-      : "";
+    const stats = $("#board-count");
+    stats.innerHTML = "";
+    if (entries.length) {
+      [
+        [entries.length, entries.length === 1 ? "check-in submitted" : "check-ins submitted", "stat-a"],
+        [toolCount, toolCount === 1 ? "tool evaluated" : "tools evaluated", "stat-b"],
+      ].forEach(([num, label, cls]) => {
+        const tile = el("div", "stat " + cls);
+        tile.append(el("span", "stat-num", String(num)), el("span", "stat-label", label));
+        stats.append(tile);
+      });
+    }
 
     if (!entries.length) {
-      const empty = el("div", "card empty");
-      empty.append(el("p", "empty-title", "Nothing cooking just yet."), el("p", null, "Submitted check-ins will appear here."));
-      const a = el("a", "btn btn-primary", "Let's Get Cooking");
+      const empty = el("div", "panel empty");
+      empty.append(el("p", "empty-title", "No check-ins yet."), el("p", null, "Submitted check-ins will appear here."));
+      const a = el("a", "btn btn-dark", "Submit a check-in");
       a.href = "#checkin";
       empty.append(a);
       list.append(empty);
@@ -331,7 +335,7 @@
   }
 
   function renderEntry(entry) {
-    const card = el("details", "card entry");
+    const card = el("details", "entry");
     const summary = el("summary", "entry-summary");
 
     const who = el("div", "entry-who");
@@ -341,7 +345,7 @@
 
     const chips = el("div", "entry-chips");
     if (entry.no_new_tools || !entry.tools || !entry.tools.length) {
-      chips.append(el("span", "chip chip-muted", "Nothing new on the menu"));
+      chips.append(el("span", "chip chip-muted", "No new tools"));
     } else {
       entry.tools.forEach((t) => {
         const chip = el("span", `chip rate-${normRating(t.rating)}`);
@@ -367,9 +371,9 @@
     body.append(cols);
 
     const bites = el("div", "entry-bites");
-    bites.append(el("h3", null, "Fresh Bites"));
+    bites.append(el("h3", null, "Tools & Technologies Evaluated"));
     if (entry.no_new_tools || !entry.tools || !entry.tools.length) {
-      bites.append(el("p", null, "Nothing new on the menu this week."));
+      bites.append(el("p", null, "No new tools evaluated this week."));
     } else {
       const grid = el("div", "bite-grid");
       entry.tools.forEach((t) => {
@@ -441,7 +445,7 @@
       tools.forEach((t) => {
         const toolCols = t
           ? [t.name, t.description, t.link, t.rating, RATINGS[normRating(t.rating)] || "", t.notes]
-          : ["(Nothing new on the menu this week)", "", "", "", "", ""];
+          : ["(No new tools evaluated this week)", "", "", "", "", ""];
         lines.push(base.concat(toolCols).map(csvCell).join(","));
       });
     });
@@ -450,7 +454,7 @@
 
   function requireData() {
     if (!entries.length) {
-      $("#board-status").textContent = "Nothing cooking just yet, so there's nothing to export.";
+      $("#board-status").textContent = "There are no check-ins to export yet.";
       return false;
     }
     return true;
