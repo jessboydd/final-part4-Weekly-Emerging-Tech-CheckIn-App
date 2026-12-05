@@ -53,5 +53,7 @@ The database contains four check-ins marked as sample data (names "Sample User 1
 ## Future Considerations
 While Byte Curious is designed to be an internal-facing tool, I chose to keep the prototype publicly accessible for testing and demonstration purposes. If the app were implemented within an organization, I would want to explore adding employee authentication and different levels of access for employees and leadership. Since the app already uses Supabase for data storage, this could be incorporated into a future iteration.
 
+As more check-ins accumulate, the week filter could expand to a full-year or month view.
+
 ## Roles
 Jess sets the direction and creative direction. Claude (Claude Code) builds what Jess directs.
