@@ -32,6 +32,8 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   let entries = []; // last loaded check-ins
+  let selectedWeek = null; // Monday (ms timestamp) of the week shown on the dashboard; null = all weeks
+  const WEEKS_SHOWN = 8;
   let toolCounter = 0;
 
   /* ---------------- Views (hash routing) ---------------- */
@@ -282,6 +284,86 @@
     return "★".repeat(n) + "☆".repeat(5 - n);
   }
 
+  /* ---------------- Weeks (Monday–Sunday, by submission time) ---------------- */
+  function weekStart(date) {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    const daysSinceMonday = (d.getDay() + 6) % 7; // Monday = 0
+    d.setDate(d.getDate() - daysSinceMonday);
+    return d.getTime();
+  }
+
+  function shortDate(ms) {
+    return new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+
+  function weekLabel(ms) {
+    const end = new Date(ms);
+    end.setDate(end.getDate() + 6);
+    return `${shortDate(ms)} – ${shortDate(end.getTime())}`;
+  }
+
+  function visibleEntries() {
+    return selectedWeek === null ? entries : entries.filter((e) => weekStart(e.created_at) === selectedWeek);
+  }
+
+  function renderWeeks() {
+    const strip = $("#week-strip");
+    const allSlot = $("#week-all-slot");
+    strip.innerHTML = "";
+    allSlot.innerHTML = "";
+    $(".week-bar").hidden = !entries.length;
+    if (!entries.length) return;
+
+    const counts = new Map();
+    entries.forEach((e) => {
+      const w = weekStart(e.created_at);
+      counts.set(w, (counts.get(w) || 0) + 1);
+    });
+
+    // The last WEEKS_SHOWN weeks, oldest first, ending with the current week
+    const weeks = [];
+    const d = new Date(weekStart(Date.now()));
+    for (let i = 0; i < WEEKS_SHOWN; i++) {
+      weeks.unshift(d.getTime());
+      d.setDate(d.getDate() - 7);
+    }
+
+    const makePill = (week, top, bottom, count) => {
+      const b = el("button", "week");
+      b.type = "button";
+      if (count) b.classList.add("has-checkins");
+      const active = selectedWeek === week;
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+      b.append(el("span", "week-top", top), el("span", "week-bottom", bottom));
+      b.addEventListener("click", () => {
+        selectedWeek = week;
+        renderBoard();
+      });
+      return b;
+    };
+
+    const all = makePill(null, "All weeks", `${entries.length} total`, entries.length);
+    all.classList.add("week-all");
+    allSlot.append(all);
+
+    const thisWeek = weekStart(Date.now());
+    weeks.forEach((w) => {
+      const n = counts.get(w) || 0;
+      const top = w === thisWeek ? "This week" : shortDate(w);
+      const pill = makePill(w, top, n ? `${n} check-in${n === 1 ? "" : "s"}` : "None", n);
+      pill.title = weekLabel(w);
+      pill.setAttribute("aria-label", `${weekLabel(w)}: ${n} check-in${n === 1 ? "" : "s"}`);
+      strip.append(pill);
+    });
+
+    // Keep the selected week (or the newest week) in view on narrow screens
+    requestAnimationFrame(() => {
+      const target = $('.week[aria-pressed="true"]', strip);
+      strip.scrollLeft = target ? target.offsetLeft - strip.offsetLeft - 8 : strip.scrollWidth;
+    });
+  }
+
   async function loadBoard() {
     const status = $("#board-status");
     const list = $("#board-list");
@@ -305,14 +387,18 @@
   }
 
   function renderBoard() {
+    renderWeeks();
+    const shown = visibleEntries();
     const list = $("#board-list");
     list.innerHTML = "";
-    const toolCount = entries.reduce((sum, e) => sum + (e.tools ? e.tools.length : 0), 0);
+    const toolCount = shown.reduce((sum, e) => sum + (e.tools ? e.tools.length : 0), 0);
     const stats = $("#board-count");
     stats.innerHTML = "";
-    if (entries.length) {
+    $("#week-heading").textContent = selectedWeek === null ? "All weeks" : `Week of ${weekLabel(selectedWeek)}`;
+    $("#week-heading").hidden = !entries.length;
+    if (shown.length) {
       [
-        [entries.length, entries.length === 1 ? "check-in submitted" : "check-ins submitted", "stat-a"],
+        [shown.length, shown.length === 1 ? "check-in submitted" : "check-ins submitted", "stat-a"],
         [toolCount, toolCount === 1 ? "tool evaluated" : "tools evaluated", "stat-b"],
       ].forEach(([num, label, cls]) => {
         const tile = el("div", "stat " + cls);
@@ -331,7 +417,18 @@
       return;
     }
 
-    entries.forEach((entry) => list.append(renderEntry(entry)));
+    if (!shown.length) {
+      const empty = el("div", "panel empty");
+      empty.append(el("p", "empty-title", "No check-ins this week."), el("p", null, "Pick another week, or view all weeks."));
+      const b = el("button", "btn btn-dark", "View all weeks");
+      b.type = "button";
+      b.addEventListener("click", () => { selectedWeek = null; renderBoard(); });
+      empty.append(b);
+      list.append(empty);
+      return;
+    }
+
+    shown.forEach((entry) => list.append(renderEntry(entry)));
   }
 
   function renderEntry(entry) {
@@ -423,6 +520,14 @@
     return new Date().toISOString().slice(0, 10);
   }
 
+  // File name says which week was exported, or "all" plus today's date
+  function fileSuffix() {
+    if (selectedWeek === null) return "all-" + stamp();
+    const d = new Date(selectedWeek);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `week-of-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
   function csvCell(value) {
     let s = value == null ? "" : String(value);
     // Stop spreadsheet apps from treating text as a formula
@@ -453,7 +558,7 @@
   }
 
   function requireData() {
-    if (!entries.length) {
+    if (!visibleEntries().length) {
       $("#board-status").textContent = "There are no check-ins to export yet.";
       return false;
     }
@@ -462,16 +567,16 @@
 
   $("#export-csv").addEventListener("click", () => {
     if (!requireData()) return;
-    download(`byte-curious-checkins-${stamp()}.csv`, toCSV(entries), "text/csv;charset=utf-8");
+    download(`byte-curious-checkins-${fileSuffix()}.csv`, toCSV(visibleEntries()), "text/csv;charset=utf-8");
   });
 
   $("#export-json").addEventListener("click", () => {
     if (!requireData()) return;
-    const out = entries.map((e) => ({
+    const out = visibleEntries().map((e) => ({
       ...e,
       tools: (e.tools || []).map((t) => ({ ...t, rating_label: RATINGS[normRating(t.rating)] || "" })),
     }));
-    download(`byte-curious-checkins-${stamp()}.json`, JSON.stringify(out, null, 2), "application/json");
+    download(`byte-curious-checkins-${fileSuffix()}.json`, JSON.stringify(out, null, 2), "application/json");
   });
 
   /* ---------------- Start ---------------- */
